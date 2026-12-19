@@ -2287,37 +2287,16 @@ async def cb_handler(client: Client, query: CallbackQuery):
         )
     
     elif query.data == "help":
-        buttons = [
-            [InlineKeyboardButton('⚙️ Aᴅᴍɪɴ Oɴʟʏ 🔧', callback_data='admin')]
-        ]   
-    
-        if STREAM_MODE == True:
-            buttons.append([InlineKeyboardButton('Sᴛʀᴇᴀᴍ/Dᴏᴡɴʟᴏᴀᴅ', callback_data='s_txt')])
-        
-        if RENAME_MODE == True:
-            buttons.append([InlineKeyboardButton('Rᴇɴᴀᴍᴇ', callback_data='r_txt')])
-        
-        # Add remaining buttons
-        buttons.extend([
-            [
-                InlineKeyboardButton('Fɪʟᴇ Sᴛᴏʀᴇ', callback_data='store_file'),
-                InlineKeyboardButton('Tᴇʟᴇɢʀᴀᴘʜ', callback_data='tele') 
-            ], [ 
-                InlineKeyboardButton('Cᴏɴɴᴇᴄᴛɪᴏɴꜱ', callback_data='coct'), 
-                InlineKeyboardButton('Fɪʟᴛᴇʀꜱ', callback_data='filters')
-            ], [
-                InlineKeyboardButton('Yᴛ-Dʟ', callback_data='ytdl'), 
-                InlineKeyboardButton('Sʜᴀʀᴇ Tᴇxᴛ', callback_data='share')
-            ], [
-                InlineKeyboardButton('Sᴏɴɢ', callback_data='song'),
-                InlineKeyboardButton('Eᴀʀɴ Mᴏɴᴇʏ', callback_data='shortlink_info')
-            ], [
-                InlineKeyboardButton('Sᴛɪᴄᴋᴇʀ-ɪᴅ', callback_data='sticker'),
-                InlineKeyboardButton('J-ꜱᴏɴ', callback_data='json')
-            ], [             
-                InlineKeyboardButton('🏠 𝙷𝙾𝙼𝙴 🏠', callback_data='start')
-            ]
-        ])
+        buttons = [[
+            InlineKeyboardButton('FIʟᴛᴇʀs', callback_data='filters'),
+            InlineKeyboardButton('Fɪʟᴇ Sᴛᴏʀᴇ', callback_data='store_file')
+        ], [
+            InlineKeyboardButton('Cᴏɴɴᴇᴄᴛɪᴏɴ', callback_data='coct'),
+            InlineKeyboardButton('Exᴛʀᴀ Mᴏᴅs', callback_data='extra')
+        ], [
+            InlineKeyboardButton('Hᴏᴍᴇ', callback_data='start'),
+            InlineKeyboardButton('Sᴛᴀᴛᴜs', callback_data='stats')
+        ]]
 
         reply_markup = InlineKeyboardMarkup(buttons)
         await client.edit_message_media(
@@ -2426,8 +2405,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         )
     elif query.data == "admin":
         buttons = [[
-            InlineKeyboardButton('⟸ Bᴀᴄᴋ', callback_data='help'),
-            InlineKeyboardButton('ᴇxᴛʀᴀ', callback_data='extra')
+            InlineKeyboardButton('⟸ Bᴀᴄᴋ', callback_data='extra')
         ]]
         await client.edit_message_media(
             query.message.chat.id, 
@@ -2491,7 +2469,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
     
     elif query.data == "extra":
         buttons = [[
-            InlineKeyboardButton('⟸ Bᴀᴄᴋ', callback_data='admin')
+            InlineKeyboardButton('⟸ Bᴀᴄᴋ', callback_data='help'),
+            InlineKeyboardButton('Aᴅᴍɪɴ', callback_data='admin')
         ]]
         await client.edit_message_media(
             query.message.chat.id, 

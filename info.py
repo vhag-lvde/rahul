@@ -84,10 +84,10 @@ PUBLIC_FILE_CHANNEL = environ.get('PUBLIC_FILE_CHANNEL', '') # Public Channel Us
 # Links
 
 OWNERLINK = environ.get('OWNERLINK', 'https://t.me/af_mhakal')
-GRP_LNK = environ.get('GRP_LNK', 'https://t.me/vj_bot_disscussion')
-CHNL_LNK = environ.get('CHNL_LNK', 'https://t.me/vj_bots')
-TUTORIAL = environ.get('TUTORIAL', 'https://t.me/How_To_Open_Linkl')
-support_chat = environ.get('SUPPORT_CHAT', 'https://t.me/vj_bot_disscussion') # Support with https:// or @
+GRP_LNK = environ.get('GRP_LNK', 'https://t.me/')
+CHNL_LNK = environ.get('CHNL_LNK', 'https://t.me/')
+TUTORIAL = environ.get('TUTORIAL', 'https://t.me/')
+support_chat = environ.get('SUPPORT_CHAT', 'https://t.me/') # Support with https:// or @
 if support_chat.startswith(('https://', 'http://', 'tg://')):
     SUPPORT_CHAT = support_chat
 elif support_chat.startswith('t.me/'):

@@ -9,6 +9,18 @@ class script(object):
     
     HELP_TXT = """<b>Hᴇʏ {}
 Hᴇʀᴇ Is Tʜᴇ Hᴇʟᴘ Fᴏʀ Mʏ Cᴏᴍᴍᴀɴᴅs.</b>"""
+    
+    SOURCE_TXT = """<b>Nᴏᴛᴇ : Tʜɪs Is Aɴ Cʟᴏsᴇᴅ Sᴏᴜʀᴄᴇ Pʀᴏᴊᴇᴄᴛ ⚠️
+
+Tʜɪs Bᴏᴛ Hᴀs Lᴀsᴛᴇsᴛ Aɴᴅ Aᴅᴠᴀɴᴄᴇᴅ Fᴇᴀᴛᴜʀᴇs ⚡
+
+» Sᴏᴜʀᴄᴇ Cᴏᴅᴇ : <a href=https://t.me/af_mhakal>Hᴇʀᴇ</a>
+
+▸ Dᴏɴ'ᴛ Wᴏʀʀʏ
+▸ Iғ Yᴏᴜ Wᴀɴᴛ Lɪᴋᴇ Tʜɪs Bᴏᴛ Cᴏɴᴛᴀᴄᴛ Mᴇ..!
+▸ I Wɪʟʟ Cʀᴇᴀᴛᴇ A Bᴏᴛ Fᴏʀ Yᴏᴜ
+
+▸ Cᴏɴᴛᴀᴄᴛ Mᴇ : <a href=https://t.me/af_mhakal>ᴀꜰ ᴍʜᴀᴋᴀʟ</a></b>"""
 
     ABOUT_TXT = """<b><blockquote>⍟───[ M🇾​ Dᴇᴛᴀɪʟꜱ ]───⍟</blockquote>
     

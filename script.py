@@ -1,5 +1,5 @@
 class script(object):
-        START_TXT = """<b>Hᴇʏ {} ,
+    START_TXT = """<b>Hᴇʏ {} ,
 
 Mʏ Nᴀᴍᴇ Is <a href=https://t.me/{}>{}</a>,
 

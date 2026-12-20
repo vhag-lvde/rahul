@@ -131,6 +131,22 @@ SHORTLINK_MODE = bool(environ.get('SHORTLINK_MODE', False))
 SHORTLINK_URL = environ.get('SHORTLINK_URL', 'api.shareus.io')
 SHORTLINK_API = environ.get('SHORTLINK_API', 'hRPS5vvZc0OGOEUQJMJzPiojoVK2')
 
+# Movie Update Notification Settings
+MOVIE_UPDATE_NOTIFICATION = is_enabled(environ.get('MOVIE_UPDATE_NOTIFICATION', "False"), False)
+MOVIE_UPDATE_CHANNEL = int(environ.get('MOVIE_UPDATE_CHANNEL', '-100'))
+DREAMXBOTZ_IMAGE_FETCH = is_enabled(environ.get('DREAMXBOTZ_IMAGE_FETCH', "True"), True)
+LINK_PREVIEW = is_enabled(environ.get('LINK_PREVIEW', "False"), False)
+TMDB_API_KEY = environ.get('TMDB_API_KEY', '')
+TMDB_POSTER = is_enabled(environ.get('TMDB_POSTER', "True"), True)
+LANDSCAPE_POSTER = is_enabled(environ.get('LANDSCAPE_POSTER', "True"), True)
+
+BAD_WORDS = {
+    "PrivateMovieZ", "toonworld4all", "themoviesboss", "1tamilmv",
+    "tamilblasters", "1tamilblasters", "skymovieshd", "extraflix",
+    "hdm2", "moviesmod", "hdhub4u", "mkvcinemas", "primefix",
+    "join", "www", "villa", "tg", "original"
+}
+
 # Others
 MAX_B_TN = environ.get("MAX_B_TN", "5")
 PORT = environ.get("PORT", "8080")

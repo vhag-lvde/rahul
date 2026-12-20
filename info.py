@@ -18,9 +18,9 @@ BOT_TOKEN = environ.get('BOT_TOKEN', "")
 
 # Bot settings
 CACHE_TIME = int(environ.get('CACHE_TIME', 1800))
-PICS = (environ.get('PICS', 'https://i.ibb.co/C34dQZBD/kpsbots-logo.jpg')).split() #SAMPLE PIC
+PICS = (environ.get('PICS', 'https://ibb.co/7JVqFwQ0')).split() #SAMPLE PIC
 NOR_IMG = environ.get("NOR_IMG", "https://graph.org/file/b69af2db776e4e85d21ec.jpg")
-WEL_VID = environ.get("WEL_VID", "https://t.me/How_To_Open_Linkl")
+WEL_VID = environ.get("WEL_VID", "https://t.me/update_zone45")
 SPELL_IMG = environ.get("SPELL_IMG", "https://te.legra.ph/file/15c1ad448dfe472a5cbb8.jpg")
 
 # Admins, Channels & Users
@@ -95,7 +95,7 @@ elif support_chat.startswith('t.me/'):
 elif support_chat.startswith('@'):
     SUPPORT_CHAT = f'https://t.me/{support_chat[1:]}'
 else:
-    SUPPORT_CHAT = f'https://t.me/{support_chat}' if support_chat else 'https://t.me/vj_bot_disscussion'
+    SUPPORT_CHAT = f'https://t.me/{support_chat}' if support_chat else 'https://t.me/imax_support34'
 
 # True Or False
 AI_SPELL_CHECK = bool(environ.get('AI_SPELL_CHECK', True))

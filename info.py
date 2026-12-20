@@ -117,7 +117,7 @@ NO_RESULTS_MSG = bool(environ.get("NO_RESULTS_MSG", False))
 USE_CAPTION_FILTER = bool(environ.get('USE_CAPTION_FILTER', True))
 
 # Token Verification Info :
-VERIFY = is_enabled(environ.get('VERIFY', "True"), True)
+VERIFY = is_enabled(environ.get('VERIFY', "False"), False)
 VERIFY_SECOND_SHORTNER = is_enabled(environ.get('VERIFY_SECOND_SHORTNER', "False"), False)
 VERIFY_SHORTLINK_URL = environ.get('VERIFY_SHORTLINK_URL', 'vplink.in')
 VERIFY_SHORTLINK_API = environ.get('VERIFY_SHORTLINK_API', '531472ae4812935f8eff150d8838a816f2577e9f')
@@ -128,7 +128,7 @@ VERIFY_TUTORIAL = environ.get('VERIFY_TUTORIAL', 'https://t.me/update_zone45')
 
 
 # Shortlink Info
-SHORTLINK_MODE = is_enabled(environ.get('SHORTLINK_MODE', "False"), False)
+SHORTLINK_MODE = is_enabled(environ.get('SHORTLINK_MODE', "True"), True)
 SHORTLINK_URL = environ.get('SHORTLINK_URL', 'vplink.in')
 SHORTLINK_API = environ.get('SHORTLINK_API', '531472ae4812935f8eff150d8838a816f2577e9f')
 

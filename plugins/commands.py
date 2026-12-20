@@ -410,6 +410,8 @@ async def start(client, message):
                         InlineKeyboardButton('📂 Dᴏᴡɴʟᴏᴀᴅ Nᴏᴡ 📂', url=g)
                     ], [
                         InlineKeyboardButton('⁉️ Hᴏᴡ Tᴏ Dᴏᴡɴʟᴏᴀᴅ ⁉️', url=await get_tutorial(chat_id))
+                    ],[
+                        InlineKeyboardButton('🚫 Rᴇᴍᴏᴠᴇ Aᴅs', callback_data='buy_premium')
                     ]
                 ]
             )
@@ -433,6 +435,8 @@ async def start(client, message):
                         InlineKeyboardButton('📂 Dᴏᴡɴʟᴏᴀᴅ Nᴏᴡ 📂', url=g)
                     ], [
                         InlineKeyboardButton('⁉️ Hᴏᴡ Tᴏ Dᴏᴡɴʟᴏᴀᴅ ⁉️', url=await get_tutorial(chat_id))
+                    ],[
+                        InlineKeyboardButton('🚫 Rᴇᴍᴏᴠᴇ Aᴅs', callback_data='buy_premium')
                     ]
                 ]
             )
@@ -467,6 +471,8 @@ async def start(client, message):
                         InlineKeyboardButton("Verify", url=await get_token(client, message.from_user.id, f"https://telegram.me/{temp.U_NAME}?start="))
                     ],[
                         InlineKeyboardButton("How To Open Link & Verify", url=VERIFY_TUTORIAL)
+                    ],[
+                        InlineKeyboardButton("🚫 Rᴇᴍᴏᴠᴇ Aᴅs", callback_data="buy_premium")
                     ]]
                     await message.reply_text(
                         text="<b>You are not verified !\nKindly verify to continue !</b>",
@@ -520,6 +526,8 @@ async def start(client, message):
                             InlineKeyboardButton('📂 Dᴏᴡɴʟᴏᴀᴅ Nᴏᴡ 📂', url=g)
                         ], [
                             InlineKeyboardButton('⁉️ Hᴏᴡ Tᴏ Dᴏᴡɴʟᴏᴀᴅ ⁉️', url=await get_tutorial(chat_id))
+                        ],[
+                            InlineKeyboardButton('🚫 Rᴇᴍᴏᴠᴇ Aᴅs', callback_data='buy_premium')
                         ]
                     ]
                 )
@@ -539,6 +547,8 @@ async def start(client, message):
                         InlineKeyboardButton("Verify", url=await get_token(client, message.from_user.id, f"https://telegram.me/{temp.U_NAME}?start="))
                     ],[
                         InlineKeyboardButton("How To Open Link & Verify", url=VERIFY_TUTORIAL)
+                    ],[
+                        InlineKeyboardButton("🚫 Rᴇᴍᴏᴠᴇ Aᴅs", callback_data="buy_premium")
                     ]]
                     await message.reply_text(
                         text="<b>You are not verified !\nKindly verify to continue !</b>",
@@ -608,6 +618,8 @@ async def start(client, message):
                 InlineKeyboardButton("Verify", url=await get_token(client, message.from_user.id, f"https://telegram.me/{temp.U_NAME}?start="))
             ],[
                 InlineKeyboardButton("How To Open Link & Verify", url=VERIFY_TUTORIAL)
+            ],[
+                InlineKeyboardButton("🚫 Rᴇᴍᴏᴠᴇ Aᴅs", callback_data="buy_premium")
             ]]
             await message.reply_text(
                 text="<b>You are not verified !\nKindly verify to continue !</b>",

@@ -87,7 +87,7 @@ OWNERLINK = environ.get('OWNERLINK', 'https://t.me/BabyABD18')
 GRP_LNK = environ.get('GRP_LNK', 'https://t.me/+ABFyVmt32IA5Mjdl')
 CHNL_LNK = environ.get('CHNL_LNK', 'https://t.me/Imax_Movie')
 TUTORIAL = environ.get('TUTORIAL', 'https://t.me/update_zone45')
-support_chat = environ.get('SUPPORT_CHAT', ' https://t.me/imax_support34') # Support with https:// or @
+support_chat = environ.get('SUPPORT_CHAT', 'https://t.me/imax_support34') # Support with https:// or @
 if support_chat.startswith(('https://', 'http://', 'tg://')):
     SUPPORT_CHAT = support_chat
 elif support_chat.startswith('t.me/'):

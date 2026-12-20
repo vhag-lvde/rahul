@@ -20,6 +20,7 @@ join_db = JoinReqs
 @Client.on_message(filters.command("start") & filters.incoming)
 async def start(client, message):
     await message.react(emoji="🔥")
+    logger.info(f"[START DEBUG] user={message.from_user.id} cmd={message.command} updates_ch={UPDATES_CHANNEL} req_mode={REQUEST_TO_JOIN_MODE}")
     if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
         buttons = [[
             InlineKeyboardButton('⤬ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ ⤬', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
@@ -77,6 +78,9 @@ async def start(client, message):
             parse_mode=enums.ParseMode.HTML
         )
         return
+    logger.info(f"[START DEBUG] user={message.from_user.id} cmd={message.command} updates_ch={UPDATES_CHANNEL} req_mode={REQUEST_TO_JOIN_MODE}")
+    sub = await is_subscribed(client, message) if UPDATES_CHANNEL else True
+    logger.info(f"[START DEBUG] is_subscribed={sub}")
     
     if UPDATES_CHANNEL and not await is_subscribed(client, message):
         try:
@@ -159,6 +163,7 @@ async def start(client, message):
         )
         return
     data = message.command[1]
+    logger.info(f"[START DEBUG] data={data} short_chat={temp.SHORT.get(message.from_user.id)}")
     if data.startswith("getfile-"):
         movie = data.split("-", 1)[1].replace("-", " ")
         message.text = movie

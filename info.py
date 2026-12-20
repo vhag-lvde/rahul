@@ -32,8 +32,8 @@ AUTH_USERS = (auth_users + ADMINS) if auth_users else []
 
 # updates_channel means force subscribe channel.
 # if REQUEST_TO_JOIN_MODE is true then force subscribe work like request to join fsub, else if false then work like normal fsub.
-REQUEST_TO_JOIN_MODE = bool(environ.get('REQUEST_TO_JOIN_MODE', False)) # Set True Or False
-TRY_AGAIN_BTN = bool(environ.get('TRY_AGAIN_BTN', False)) # Set True Or False (This try again button is only for request to join fsub not for normal fsub)
+REQUEST_TO_JOIN_MODE = is_enabled(environ.get('REQUEST_TO_JOIN_MODE', "False"), False)
+TRY_AGAIN_BTN = is_enabled(environ.get('TRY_AGAIN_BTN', "True"), True) # Set True Or False (This try again button is only for request to join fsub not for normal fsub)
 updates_channel = environ.get('UPDATES_CHANNEL', '') # give your force subscribe channel id here else leave it blank
 UPDATES_CHANNEL = int(updates_channel) if updates_channel and id_pattern.search(updates_channel) else None
 reqst_channel = environ.get('REQST_CHANNEL_ID', '')
@@ -45,7 +45,7 @@ FILE_STORE_CHANNEL = [int(ch) for ch in (environ.get('FILE_STORE_CHANNEL', '')).
 DELETE_CHANNELS = [int(dch) if id_pattern.search(dch) else dch for dch in environ.get('DELETE_CHANNELS', '0').split()]
 
 # MongoDB information
-MULTIPLE_DATABASE = bool(environ.get('MULTIPLE_DATABASE', False)) # Set True or False
+MULTIPLE_DATABASE = is_enabled(environ.get('MULTIPLE_DATABASE', "False"), False)# Set True or False
 
 DATABASE_URI = environ.get('DATABASE_URI', "") # IF Multiple Database Is False Then Fill Only This Database Url.
 if MULTIPLE_DATABASE == False:

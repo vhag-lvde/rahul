@@ -509,7 +509,7 @@ async def start(client, message):
             chat_id = temp.SHORT.get(user)
         settings = await get_settings(chat_id)
         logger.info(f"[START DEBUG] is_shortlink={settings.get('is_shortlink')}")
-        if settings['is_shortlink'] and not await db.has_premium_access(user):
+        if SHORTLINK_MODE and settings['is_shortlink'] and not await db.has_premium_access(user):
             files_ = await get_file_details(file_id)
             files = files_[0]
             title = ' '.join(filter(lambda x: not x.startswith('[') and not x.startswith('@') and x not in ['mkv', 'mp4'], files.file_name.split()))

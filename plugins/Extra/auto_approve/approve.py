@@ -1,6 +1,7 @@
 import os, string, logging, random, asyncio, time, datetime, re, sys, json, base64
 from script import script
 from pyrogram import Client, filters, enums
+from plugins.pm_filter import auto_filter
 from pyrogram.errors import ChatAdminRequired, FloodWait
 from pyrogram.types import *
 from database.ia_filterdb import Media, get_file_details, unpack_new_file_id, get_bad_files
@@ -29,6 +30,14 @@ async def auto_approve(client, message: ChatJoinRequest):
         if TRY_AGAIN_BTN == True:
             return 
         data = await db.get_msg_command(ap_user_id)
+        if not data:
+            return
+        if data.startswith("getfile-"):
+             movie = data.split("-", 1)[1].replace("-", " ")
+             message.text = movie
+             reply_msg = await client.send_message(ap_user_id, "<b><i>Searching... 🔍</i></b>")
+             await auto_filter(client, movie, message, reply_msg, True)
+             return
         
         if data.split("-", 1)[0] == "VJ":
             user_id = int(data.split("-", 1)[1])

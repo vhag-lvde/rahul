@@ -155,9 +155,11 @@ MSG_ALRT = environ.get('MSG_ALRT', 'Hello My Dear Friends ❤️')
 
 CUSTOM_FILE_CAPTION = environ.get("CUSTOM_FILE_CAPTION",
 '''<b>
-📂 Fɪʟᴇ Nᴀᴍᴇ : {file_name}
+📂 Fɪʟᴇ Nᴀᴍᴇ : @figures_guru_movie {file_name}
 
 ⚙️ Fɪʟᴇ Sɪᴢᴇ : {file_size}
+
+ᴊᴏɪɴ ɴᴏᴡ ➠<a href="https://t.me/figures_guru_movie">Imax_Movie</a>
 </b>''')
 
 BATCH_FILE_CAPTION = environ.get("BATCH_FILE_CAPTION", CUSTOM_FILE_CAPTION)

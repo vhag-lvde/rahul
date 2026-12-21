@@ -7,7 +7,7 @@ I Aᴍ A Pᴏᴡᴇʀғᴜʟ Aᴜᴛᴏғɪʟᴛᴇʀ + Mᴀɴᴜᴀʟғɪʟᴛ�
 
 Iᴛ Is Eᴀsʏ Tᴏ Usᴇ Mᴇ, Jᴜsᴛ Aᴅᴅ Mᴇ Tᴏ Yᴏᴜʀ Gʀᴏᴜᴘ Mᴀᴋᴇ Mᴇ As Aᴅᴍɪɴ
 
-Mʏ Oᴡɴᴇʀ - <a href=https://t.me/BabyABD18>Rᴀʜᴜʟ</a></b>"""
+Mʏ Oᴡɴᴇʀ - <a href=https://t.me/Flimxpremiumuser_bot>Rᴀʜᴜʟ</a></b>"""
 
     CLONE_START_TXT = """<b>Hᴇʏ {} ,
 
@@ -237,13 +237,12 @@ Nᴀᴍᴇ - {}"""
 🫣 For Movie Join First Then Click On Try Again Button 😅"""
 
     NORSLTS = """ 
-<b>★ #𝗡𝗼𝗥𝗲𝘀𝘂𝗹𝘁𝘀 ★
+#NoResults
 
-𝗜𝗗 : #ID{}
+Iᴅ : <code>{}</code>
+Nᴀᴍᴇ : {}
 
-𝗡𝗮𝗺𝗲 : {}
-
-𝗠𝗲𝘀𝘀𝗮𝗴𝗲: <code>{}</code></b>"""
+Mᴇꜱꜱᴀɢᴇ : <b>{}</b>"""
 
     CAPTION = """
 <b>📂 Fɪʟᴇ Nᴀᴍᴇ : {file_name}

@@ -209,10 +209,12 @@ class Database:
         
     
     async def get_settings(self, id):
+        if not id:
+            return self.default_setgs.copy()
         chat = await self.grp.find_one({'id':int(id)})
         if chat:
             return chat.get('settings', self.default_setgs)
-        return self.default_setgs
+        return self.default_setgs.copy()
     
 
     async def disable_chat(self, chat, reason="No Reason"):

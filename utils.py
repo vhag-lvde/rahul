@@ -488,43 +488,39 @@ async def get_clone_shortlink(link, url, api):
     return link
                            
 async def get_shortlink(chat_id, link):
-    settings = await get_settings(chat_id) #fetching settings for group
-    if 'shortlink' in settings.keys():
-        URL = settings['shortlink']
-        API = settings['shortlink_api']
-    else:
-        URL = SHORTLINK_URL
-        API = SHORTLINK_API
-    if URL.startswith("shorturllink") or URL.startswith("terabox.in") or URL.startswith("urlshorten.in"):
+    settings = await get_settings(chat_id) if chat_id else {}
+    URL = settings.get('shortlink') or SHORTLINK_URL
+    API = settings.get('shortlink_api') or SHORTLINK_API
+    if not URL or not API or URL.startswith(("shorturllink", "terabox.in", "urlshorten.in")):
         URL = SHORTLINK_URL
         API = SHORTLINK_API
     if URL == "api.shareus.io":
         url = f'https://{URL}/easy_api'
-        params = {
-            "key": API,
-            "link": link,
-        }
+        params = {"key": API, "link": link}
         try:
             async with aiohttp.ClientSession() as session:
                 async with session.get(url, params=params, raise_for_status=True, ssl=False) as response:
-                    data = await response.text()
-                    return data
+                    return await response.text()
         except Exception as e:
             logger.error(e)
             return link
-    else:
+    try:
         shortzy = Shortzy(api_key=API, base_site=URL)
-        link = await shortzy.convert(link)
+        return await shortzy.convert(link)
+    except Exception as e:
+        logger.error(f"Shortlink error ({URL}): {e}")
+        if URL != SHORTLINK_URL or API != SHORTLINK_API:
+            try:
+                shortzy = Shortzy(api_key=SHORTLINK_API, base_site=SHORTLINK_URL)
+                return await shortzy.convert(link)
+            except Exception as e2:
+                logger.error(f"Fallback shortlink error: {e2}")
         return link
-    
+
 async def get_tutorial(chat_id):
-    settings = await get_settings(chat_id) #fetching settings for group
-    if 'tutorial' in settings.keys():
-        if settings['is_tutorial']:
-            TUTORIAL_URL = settings['tutorial']
-        else:
-            TUTORIAL_URL = TUTORIAL
-    else:
+    settings = await get_settings(chat_id) if chat_id else {}
+    TUTORIAL_URL = settings.get('tutorial') if settings.get('is_tutorial') else TUTORIAL
+    if not TUTORIAL_URL or not str(TUTORIAL_URL).startswith(('http://', 'https://', 't.me/')):
         TUTORIAL_URL = TUTORIAL
     return TUTORIAL_URL
         
@@ -618,6 +614,7 @@ async def send_all(bot, userid, files, ident, chat_id, user_name, query):
         ENABLE_SHORTLINK = False
     try:
         if ENABLE_SHORTLINK:
+            temp.SHORT[userid] = chat_id
             for file in files:
                 title = file.file_name
                 size = get_size(file.file_size)

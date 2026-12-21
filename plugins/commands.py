@@ -426,6 +426,8 @@ async def start(client, message):
         chat_id = temp.SHORT.get(user)
         settings = await get_settings(chat_id)
         files_ = await get_file_details(file_id)
+        if not files_:
+            return await message.reply_text("<b>No such file exist.</b>")
         files = files_[0]
         title = ' '.join(filter(lambda x: not x.startswith('[') and not x.startswith('@') and x not in ['mkv', 'mp4'], files.file_name.split()))
         g = await get_shortlink(chat_id, f"https://telegram.me/{temp.U_NAME}?start=file_{file_id}")
@@ -509,14 +511,13 @@ async def start(client, message):
         
     elif data.startswith("files"):
         user = message.from_user.id
-        if temp.SHORT.get(user)==None:
-            await message.reply_text(text="<b>Please Search Again in Group</b>")
-        else:
-            chat_id = temp.SHORT.get(user)
+        chat_id = temp.SHORT.get(user)
         settings = await get_settings(chat_id)
         logger.info(f"[START DEBUG] is_shortlink={settings.get('is_shortlink')}")
         if SHORTLINK_MODE and settings['is_shortlink'] and not await db.has_premium_access(user):
             files_ = await get_file_details(file_id)
+            if not files_:
+                return await message.reply_text("<b>No such file exist.</b>")
             files = files_[0]
             title = ' '.join(filter(lambda x: not x.startswith('[') and not x.startswith('@') and x not in ['mkv', 'mp4'], files.file_name.split()))
             g = await get_shortlink(chat_id, f"https://telegram.me/{temp.U_NAME}?start=file_{file_id}")
